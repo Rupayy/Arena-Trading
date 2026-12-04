@@ -3,266 +3,416 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fine Portal</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e1c">
+<title>Arena Trading | Referral Program</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
 :root{
---bg:#f2f5f3;--card:#fff;--ink:#10231c;
---mut:#64756d;--line:#dbe4df;
---acc:#087b59;--soft:#e6f4ee;
+  --bg:#080e1c;
+  --card:rgba(19,31,53,.78);
+  --line:rgba(255,255,255,.10);
+  --blue:#5795ff;
+  --cyan:#43d9ed;
+  --white:#f5f8ff;
+  --muted:#8c9bb3;
 }
-*{box-sizing:border-box}
 body{
-margin:0;background:var(--bg);color:var(--ink);
-font-family:'Plus Jakarta Sans',sans-serif;
-line-height:1.6;
+  min-height:100vh;
+  font-family:Inter,sans-serif;
+  color:var(--white);
+  background:
+    radial-gradient(ellipse at 15% 10%,#12366c 0%,transparent 38%),
+    radial-gradient(ellipse at 90% 90%,#142c52 0%,transparent 35%),
+    var(--bg);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:25px 15px;
+  overflow-x:hidden;
 }
-.wrap{max-width:900px;margin:auto;padding:30px 18px 55px}
-header{text-align:center;margin-bottom:28px}
-.badge{
-display:inline-block;background:var(--soft);
-color:var(--acc);padding:7px 15px;
-border-radius:30px;font-size:12px;font-weight:800;
+.glow{
+  position:fixed;
+  width:240px;height:240px;
+  border-radius:50%;
+  filter:blur(100px);
+  opacity:.16;
+  background:#3288ff;
+  pointer-events:none;
 }
-h1{font-size:clamp(30px,6vw,43px);margin:15px 0 7px;letter-spacing:-1.5px}
-header p{color:var(--mut);max-width:520px;margin:auto;font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:23px}
-@media(max-width:700px){
-.grid{grid-template-columns:1fr}
-.wrap{padding:24px 14px 40px}
+.glow.one{top:5%;left:-100px}
+.glow.two{bottom:0;right:-100px;background:#14d8e5}
+
+.container{width:100%;max-width:470px;position:relative;z-index:1}
+
+.brand{
+  display:flex;justify-content:center;align-items:center;
+  gap:11px;margin-bottom:24px;
 }
-.qr{
-background:linear-gradient(145deg,#087b59,#064b38);
-color:white;text-align:center;padding:22px;border-radius:22px;
+.logo{
+  width:43px;height:43px;border-radius:14px;
+  background:linear-gradient(135deg,#347eff,#42d5ed);
+  display:grid;place-items:center;
+  color:white;font-size:19px;
+  box-shadow:0 7px 25px #278aff40;
 }
-.qr h2{margin:0;font-size:20px}
-.qrbox{
-background:white;border-radius:16px;padding:12px;
-width:min(100%,260px);aspect-ratio:1;
-margin:17px auto;display:flex;align-items:center;justify-content:center;
+.brand h2{font-size:19px;font-weight:800;letter-spacing:.5px}
+.brand span{color:#69baff}
+
+.card{
+  padding:27px 23px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:25px;
+  backdrop-filter:blur(25px);
+  -webkit-backdrop-filter:blur(25px);
+  box-shadow:0 25px 80px #0006;
+  animation:appear .7s ease;
 }
-.qrbox img{width:100%;height:100%;object-fit:contain}
-.qr small{font-size:12px;opacity:.9}
-h2{font-size:19px;margin:0 0 15px}
-.amount{
-background:var(--soft);border:1px solid #c9e9d9;
-border-radius:17px;padding:17px;text-align:center;margin-bottom:20px;
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
 }
-.amount small{color:var(--mut);font-weight:600}
-.amount strong{display:block;font-size:34px;color:var(--acc);letter-spacing:-1px}
-.steps{list-style:none;padding:0;margin:0;counter-reset:s}
-.steps li{
-counter-increment:s;display:flex;gap:12px;
-padding:12px 0;border-bottom:1px solid var(--line);
+.heading{text-align:center}
+.tag{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 12px;border-radius:30px;
+  font-size:10px;font-weight:800;letter-spacing:1px;
+  color:#80dfff;background:#398dff18;
+  border:1px solid #398dff35;
 }
-.steps li:last-child{border:0}
-.steps li:before{
-content:counter(s);flex:none;width:28px;height:28px;
-border-radius:50%;background:var(--soft);color:var(--acc);
-font-weight:800;display:grid;place-items:center;font-size:13px;
+.heading h1{font-size:25px;margin-top:17px;font-weight:800}
+.heading p{
+  font-size:12px;color:var(--muted);
+  margin-top:9px;line-height:1.7;
 }
-.steps b{display:block;font-size:14px}
-.steps span{font-size:12px;color:var(--mut)}
-label.f{display:block;font-size:13px;font-weight:700;margin:15px 0 6px}
-input.t{
-width:100%;padding:13px;border:1px solid var(--line);
-border-radius:12px;background:var(--bg);color:var(--ink);
-font:inherit;outline:none;
+
+.reward{
+  margin-top:25px;
+  padding:19px;
+  background:linear-gradient(130deg,#2469cf30,#26d4e912);
+  border:1px solid #499aff35;
+  border-radius:17px;
+  text-align:center;
 }
-input.t:focus{border-color:var(--acc);box-shadow:0 0 0 3px #087b591a}
-.drop{
-display:block;border:2px dashed var(--line);
-border-radius:16px;padding:22px;text-align:center;
-cursor:pointer;color:var(--mut);font-size:13px;
+.reward small{color:#9cb4d6;font-size:11px}
+.reward h2{font-size:32px;margin:7px 0;color:#72caff}
+.reward p{font-size:11px;color:#a4b6d0}
+
+.section-title{
+  font-size:12px;font-weight:700;margin:24px 0 12px;
+  color:#dce8fb;
 }
-.drop:hover{border-color:var(--acc);background:var(--soft)}
-.drop input{display:none}
-.drop strong{display:block;color:var(--ink);margin:5px}
-#prev{display:none;max-width:100%;max-height:180px;border-radius:12px;margin:12px auto 0}
-.go{
-width:100%;padding:15px;border:0;border-radius:13px;
-background:var(--acc);color:white;font:inherit;
-font-size:15px;font-weight:800;cursor:pointer;margin-top:20px;
-transition:.2s;
+.progress-info{
+  display:flex;justify-content:space-between;
+  font-size:11px;color:#9aabc5;margin-bottom:10px;
 }
-.go:hover{filter:brightness(1.1);transform:translateY(-2px)}
-.err{color:#d6453d;font-size:13px;margin-top:10px;min-height:20px}
-.note{text-align:center;font-size:12px;color:var(--mut);margin-top:18px}
-#done{display:none;text-align:center;max-width:540px;margin:auto}
-.tick{width:85px;height:85px;margin:auto}
-.tick circle{stroke:var(--acc);stroke-width:4;fill:var(--soft)}
-.tick path{stroke:var(--acc);stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.status{
-background:var(--soft);color:var(--acc);padding:14px;
-border-radius:13px;margin:20px 0;font-weight:800;
+.progress{
+  height:8px;background:#ffffff12;border-radius:20px;
+  overflow:hidden;
+}
+.progress-fill{
+  width:0%;height:100%;
+  background:linear-gradient(90deg,#3987ff,#46dce7);
+  border-radius:20px;transition:width .5s ease;
+}
+.steps{
+  display:flex;justify-content:space-between;
+  margin-top:11px;font-size:10px;color:#7486a1;
+}
+.steps .active{color:#69c7ff}
+
+.link-box{
+  display:flex;align-items:center;gap:8px;
+  padding:11px;
+  background:#080f1e;
+  border:1px solid var(--line);
+  border-radius:13px;
+}
+.link-text{
+  flex:1;min-width:0;
+  color:#9bb6da;font-size:11px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.copy-btn{
+  border:0;background:#337fe9;color:white;
+  padding:10px 13px;border-radius:9px;
+  font-size:11px;font-weight:700;cursor:pointer;
+  transition:.2s;
+}
+.copy-btn:active{transform:scale(.95)}
+
+.share-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:11px;
+}
+.share-btn{
+  display:flex;align-items:center;justify-content:center;
+  gap:9px;padding:15px 9px;
+  text-decoration:none;color:white;
+  border:1px solid var(--line);
+  border-radius:13px;font-size:12px;font-weight:700;
+  transition:.25s;cursor:pointer;
+}
+.share-btn:hover{transform:translateY(-3px);filter:brightness(1.2)}
+.whatsapp{background:#20c76a18;border-color:#20c76a40}
+.whatsapp i{color:#25d366;font-size:19px}
+.messenger{background:#1687ff18;border-color:#1687ff40}
+.messenger i{color:#168aff;font-size:19px}
+.more{background:#ffffff09}
+.more i{color:#9ecbff;font-size:18px}
+
+.note{
+  margin-top:20px;padding:13px;
+  border-radius:12px;background:#ffffff07;
+  border:1px solid #ffffff0b;
+  color:#8294ae;font-size:10px;line-height:1.7;
+  text-align:center;
+}
+.note i{color:#68c6ff;margin-right:5px}
+
+.footer{
+  text-align:center;margin-top:20px;
+  font-size:10px;color:#64758f;
+}
+.footer a{color:#76b9ff;text-decoration:none}
+.toast{
+  position:fixed;bottom:25px;left:50%;
+  transform:translate(-50%,20px);
+  background:#162944;color:white;
+  padding:12px 20px;border-radius:30px;
+  font-size:12px;opacity:0;pointer-events:none;
+  transition:.3s;z-index:10;
+  border:1px solid #ffffff20;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:380px){
+  .card{padding:22px 16px}
+  .heading h1{font-size:22px}
 }
 </style>
 </head>
+
 <body>
 
-<div class="wrap">
+<div class="glow one"></div>
+<div class="glow two"></div>
 
-<header>
-<span class="badge">🏛️ OFFICIAL TAX PAYMENT PORTAL</span>
-<h1Fine Payment</h1>
-<p>Complete your tax payment securely by scanning the bank QR code and submitting your payment confirmation.</p>
-</header>
+<main class="container">
 
-<main id="main">
+  <div class="brand">
+    <div class="logo"><i class="fa-solid fa-bolt"></i></div>
+    <h2>ARENA <span>TRADING</span></h2>
+  </div>
 
-<div class="amount">
-<small>FIXED TAX PAYMENT AMOUNT</small>
-<strong>Tax Rs.1500/-</strong>
-<small>One Thousand Five Hundred Rupees Only</small>
-</div>
+  <div class="card">
 
-<div class="grid">
+    <div class="heading">
+      <div class="tag">
+        <i class="fa-solid fa-gift"></i> REFERRAL PROGRAM
+      </div>
+      <h1>Invite Your Friends</h1>
+      <p>Share your referral link with your friends<br>and help them discover Arena Trading.</p>
+    </div>
 
-<section class="qr">
-<h2>Scan Bank QR to Pay</h2>
-<div class="qrbox">
-<img
-alt="Bank payment QR code"
-src="https://raw.githubusercontent.com/Rupayy/Rupay/refs/heads/main/Screenshot_20260617_181520_Laxmi%20Sunrise%20Mobile%20Banking.jpg">
-</div>
-<small>Scan using your mobile banking app</small>
-</section>
+    <div class="reward">
+      <small>YOUR REFERRAL REWARD</small>
+      <h2>2 Friends</h2>
+      <p>Invite at least 2 friends to complete this referral target.</p>
+    </div>
 
-<section class="card">
-<h2>Payment Instructions</h2>
-<ol class="steps">
-<li><div>
-<b>Open your mobile banking</b>
-<span>Open your preferred banking application.</span>
-</div></li>
-<li><div>
-<b>Scan the bank QR code</b>
-<span>Scan the QR displayed on this page.</span>
-</div></li>
-<li><div>
-<b>Pay NPR 1,500</b>
-<span>Enter the exact required payment amount.</span>
-</div></li>
-<li><div>
-<b>Save payment receipt</b>
-<span>Take a screenshot after successful payment.</span>
-</div></li>
-<li><div>
-<b>Submit payment proof</b>
-<span>Upload your receipt using the form.</span>
-</div></li>
-</ol>
-</section>
-</div>
+    <div class="section-title">Referral Progress</div>
 
-<section class="card" style="margin-top:20px">
-<h2>Submit Tax Payment Details</h2>
+    <div class="progress-info">
+      <span>Invitation target</span>
+      <span id="progressText">0 / 2 Friends</span>
+    </div>
 
-<label class="drop">
-<input type="file" id="file" accept="image/*">
-<span style="font-size:30px">📤</span>
-<strong id="fname">Upload Payment Receipt</strong>
-PNG or JPG
-<img id="prev" alt="Payment receipt preview">
-</label>
+    <div class="progress">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
 
-<label class="f" for="name">Full Name</label>
-<input class="t" id="name" placeholder="Enter your full name" autocomplete="name">
+    <div class="steps">
+      <span class="active">Start</span>
+      <span>1 Friend</span>
+      <span>2 Friends</span>
+    </div>
 
-<label class="f" for="ref">Transaction Reference (Optional)</label>
-<input class="t" id="ref" placeholder="Enter transaction ID">
+    <div class="section-title">Your Referral Link</div>
 
-<div class="err" id="err" role="alert"></div>
+    <div class="link-box">
+      <div class="link-text" id="refLink"></div>
+      <button class="copy-btn" onclick="copyLink()">
+        <i class="fa-regular fa-copy"></i> Copy
+      </button>
+    </div>
 
-<button class="go" id="submit">
-Submit Tax Payment →
-</button>
+    <div class="section-title">Share With Friends</div>
 
-<div class="note">
-🔒 Your submitted details are used for payment verification.
-</div>
-</section>
+    <div class="share-grid">
+
+      <a href="#" class="share-btn whatsapp" onclick="shareWhatsApp(event)">
+        <i class="fa-brands fa-whatsapp"></i>
+        WhatsApp
+      </a>
+
+      <a href="#" class="share-btn messenger" onclick="shareMessenger(event)">
+        <i class="fa-brands fa-facebook-messenger"></i>
+        Messenger
+      </a>
+
+      <button class="share-btn more" onclick="nativeShare()">
+        <i class="fa-solid fa-share-nodes"></i>
+        More Options
+      </button>
+
+      <button class="share-btn more" onclick="copyLink()">
+        <i class="fa-solid fa-link"></i>
+        Copy Link
+      </button>
+
+    </div>
+
+    <div class="note">
+      <i class="fa-solid fa-shield-halved"></i>
+      Share your personal referral link with real friends.
+      Referral completion must be verified by the website.
+    </div>
+
+  </div>
+
+  <div class="footer">
+    © 2026 Arena Trading. All Rights Reserved.
+    <br><br>
+    <a href="https://rupayy.github.io/Arena-Trading/arena.html">
+      Back to Arena Trading <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    </a>
+  </div>
 
 </main>
 
-<section class="card" id="done" aria-live="polite">
-
-<svg class="tick" viewBox="0 0 100 100">
-<circle cx="50" cy="50" r="46"/>
-<path d="M30 52l14 14 27-30"/>
-</svg>
-
-<h2>Payment Details Submitted!</h2>
-
-<p id="hello">Your payment information has been submitted.</p>
-
-<div class="status">
-🟡 Payment Verification Pending
-</div>
-
-<p>
-Your tax payment details have been submitted for review.
-Please retain your original bank transaction receipt.
-</p>
-
-<p><b>Tax Amount: NPR 1,500/-</b></p>
-
-</section>
-</div>
+<div class="toast" id="toast">Link copied successfully!</div>
 
 <script>
-const file=document.getElementById('file');
-const preview=document.getElementById('prev');
-const error=document.getElementById('err');
+/* ==================================
+   ARENA TRADING REFERRAL SETTINGS
+================================== */
 
-file.addEventListener('change',()=>{
-const selected=file.files[0];
-if(!selected)return;
+const MAIN_SITE = "https://rupayy.github.io/Arena-Trading/arena.html";
 
-if(!selected.type.startsWith('image/')){
-error.textContent='Please select a valid image.';
-file.value='';
-return;
+/* Create a referral code for this browser */
+function getReferralCode(){
+  let code = localStorage.getItem("arena_referral_code");
+
+  if(!code){
+    code = "ARENA" + Math.random().toString(36).substring(2,8).toUpperCase();
+    localStorage.setItem("arena_referral_code",code);
+  }
+
+  return code;
 }
 
-if(selected.size>5*1024*1024){
-error.textContent='Image must be smaller than 5MB.';
-file.value='';
-return;
+const referralCode = getReferralCode();
+
+const referralLink =
+  MAIN_SITE + "?ref=" + encodeURIComponent(referralCode);
+
+/* Display referral link */
+document.getElementById("refLink").textContent = referralLink;
+
+/* Share message */
+const message =
+  "Hey! Maile ni Aja 10k smma Income Garey , Hjr haru le Ni Din ma 5k smma Earn garna saknu hunx So Please Check it: " +
+  referralLink;
+
+/* WhatsApp */
+function shareWhatsApp(e){
+  e.preventDefault();
+
+  const url = "https://wa.me/?text=" + encodeURIComponent(message);
+  window.open(url,"_blank");
 }
 
-error.textContent='';
-document.getElementById('fname').textContent=selected.name;
-preview.src=URL.createObjectURL(selected);
-preview.style.display='block';
-});
+/* Messenger */
+function shareMessenger(e){
+  e.preventDefault();
 
-document.getElementById('submit').addEventListener('click',()=>{
+  const url =
+    "https://www.facebook.com/dialog/send" +
+    "?link=" + encodeURIComponent(referralLink) +
+    "&app_id=966242223397117" +
+    "&redirect_uri=" + encodeURIComponent(MAIN_SITE);
 
-const name=document.getElementById('name').value.trim();
-const transaction=document.getElementById('ref').value.trim();
-
-if(!file.files[0]){
-error.textContent='Please upload your payment receipt.';
-return;
+  window.open(url,"_blank","width=700,height=600");
 }
 
-if(!name){
-error.textContent='Please enter your full name.';
-return;
+/* Copy link */
+async function copyLink(){
+  try{
+    await navigator.clipboard.writeText(referralLink);
+    showToast("Referral link copied!");
+  }catch(error){
+    const input = document.createElement("textarea");
+    input.value = referralLink;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand("copy");
+    input.remove();
+    showToast("Referral link copied!");
+  }
 }
 
-document.getElementById('hello').textContent=
-'Thank you, '+name+'. Your NPR 1,500 tax payment details have been submitted.';
+/* Native share */
+async function nativeShare(){
+  if(navigator.share){
+    try{
+      await navigator.share({
+        title:"Arena Trading",
+        text:"Join me on Arena Trading!",
+        url:referralLink
+      });
+    }catch(error){}
+  }else{
+    copyLink();
+  }
+}
 
-document.getElementById('main').style.display='none';
-document.getElementById('done').style.display='block';
+/* Toast notification */
+function showToast(text){
+  const toast = document.getElementById("toast");
+  toast.textContent = text;
+  toast.classList.add("show");
 
-window.scrollTo({top:0,behavior:'smooth'});
-});
+  setTimeout(()=>{
+    toast.classList.remove("show");
+  },2400);
+}
+
+/* ==================================
+   FRONTEND DEMO PROGRESS
+   REAL REFERRAL VERIFICATION NEEDS
+   A BACKEND / DATABASE.
+================================== */
+
+function updateProgress(count){
+  count = Math.max(0,Math.min(2,count));
+
+  document.getElementById("progressBar").style.width =
+    (count/2*100) + "%";
+
+  document.getElementById("progressText").textContent =
+    count + " / 2 Friends";
+}
+
+/* Start at zero: no fake referral completions */
+updateProgress(0);
+
 </script>
 
 </body>
